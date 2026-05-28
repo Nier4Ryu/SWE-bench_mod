@@ -22,6 +22,7 @@ def make_run_report(
     namespace: str = None,
     instance_image_tag: str = "latest",
     env_image_tag: str = "latest",
+    report_dir: Optional[str] = None,
 ) -> Path:
     """
     Make a final evaluation and run report of the instances that have been run.
@@ -149,7 +150,9 @@ def make_run_report(
                 "unremoved_images": list(sorted(unremoved_images)),
             }
         )
-    report_file = Path(
+    base = Path(report_dir) if report_dir else Path()
+    base.mkdir(parents=True, exist_ok=True)
+    report_file = base / (
         list(predictions.values())[0][KEY_MODEL].replace("/", "__")
         + f".{run_id}"
         + ".json"
